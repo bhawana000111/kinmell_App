@@ -1,0 +1,465 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Trader Registration - Kinmel Ecommerce{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 2rem 0;
+    }
+    
+    .auth-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        width: 100%;
+        max-width: 600px;
+    }
+    
+    .auth-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .auth-header h2 {
+        color: #333;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+    
+    .auth-header p {
+        color: #666;
+        margin: 0;
+    }
+    
+    .form-section {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid #e1e5e9;
+    }
+    
+    .form-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+    
+    .section-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 1rem;
+    }
+    
+    .form-row {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1.5rem;
+        flex: 1;
+    }
+    
+    .form-label {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 0.5rem;
+        display: block;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e1e5e9;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+        box-sizing: border-box;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .file-input {
+        border: 2px dashed #e1e5e9;
+        border-radius: 8px;
+        padding: 2rem;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.3s ease;
+    }
+    
+    .file-input:hover {
+        border-color: #667eea;
+    }
+    
+    .file-input.dragover {
+        border-color: #667eea;
+        background-color: #f8f9ff;
+    }
+    
+    .btn-primary {
+        width: 100%;
+        padding: 0.75rem;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: transform 0.2s ease;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+    }
+    
+    .btn-primary:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+    
+    .alert {
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .alert-danger {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+    }
+    
+    .alert-success {
+        background-color: #d4edda;
+        border: 1px solid #c3e6cb;
+        color: #155724;
+    }
+    
+    .alert-info {
+        background-color: #d1ecf1;
+        border: 1px solid #bee5eb;
+        color: #0c5460;
+    }
+    
+    .auth-links {
+        text-align: center;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e1e5e9;
+    }
+    
+    .auth-links a {
+        color: #667eea;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    .auth-links a:hover {
+        text-decoration: underline;
+    }
+    
+    .loading {
+        display: none;
+        text-align: center;
+        margin-top: 1rem;
+    }
+    
+    .spinner {
+        border: 2px solid #f3f3f3;
+        border-top: 2px solid #667eea;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        animation: spin 1s linear infinite;
+        display: inline-block;
+        margin-right: 0.5rem;
+    }
+    
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    .file-list {
+        margin-top: 1rem;
+    }
+    
+    .file-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem;
+        background: #f8f9fa;
+        border-radius: 4px;
+        margin-bottom: 0.5rem;
+    }
+    
+    .file-remove {
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        padding: 0.25rem 0.5rem;
+        cursor: pointer;
+        font-size: 0.8rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Become a Trader</h2>
+            <p>Join Kinmel as a Seller</p>
+        </div>
+        
+        <div id="alert-container">
+            <div class="alert alert-info">
+                <strong>Note:</strong> Your trader account will be reviewed by our admin team before approval. 
+                You'll receive login credentials via email once approved.
+            </div>
+        </div>
+        
+        <form id="traderRegisterForm" enctype="multipart/form-data">
+            <!-- Personal Information -->
+            <div class="form-section">
+                <h3 class="section-title">Personal Information</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first_name" class="form-label">First Name</label>
+                        <input type="text" id="first_name" name="first_name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last_name" class="form-label">Last Name</label>
+                        <input type="text" id="last_name" name="last_name" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" id="username" name="username" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" required>
+                </div>
+            </div>
+            
+            <!-- Business Information -->
+            <div class="form-section">
+                <h3 class="section-title">Business Information</h3>
+                
+                <div class="form-group">
+                    <label for="company_name" class="form-label">Company Name</label>
+                    <input type="text" id="company_name" name="company_name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="business_type" class="form-label">Business Type</label>
+                    <select id="business_type" name="business_type" class="form-control" required>
+                        <option value="">Select Business Type</option>
+                        <option value="individual">Individual/Sole Proprietorship</option>
+                        <option value="partnership">Partnership</option>
+                        <option value="corporation">Corporation</option>
+                        <option value="llc">LLC</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="business_address" class="form-label">Business Address</label>
+                    <textarea id="business_address" name="business_address" class="form-control" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="tax_id" class="form-label">Tax ID / Business Registration Number</label>
+                    <input type="text" id="tax_id" name="tax_id" class="form-control" required>
+                </div>
+            </div>
+            
+            <!-- Document Upload -->
+            <div class="form-section">
+                <h3 class="section-title">Required Documents</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">Business License</label>
+                    <div class="file-input" id="businessLicenseInput">
+                        <p>Click to upload or drag and drop your business license</p>
+                        <input type="file" id="business_license" name="business_license" accept=".pdf,.jpg,.jpeg,.png" style="display: none;" required>
+                    </div>
+                    <div id="businessLicenseList" class="file-list"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Tax Certificate</label>
+                    <div class="file-input" id="taxCertificateInput">
+                        <p>Click to upload or drag and drop your tax certificate</p>
+                        <input type="file" id="tax_certificate" name="tax_certificate" accept=".pdf,.jpg,.jpeg,.png" style="display: none;" required>
+                    </div>
+                    <div id="taxCertificateList" class="file-list"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Identity Document</label>
+                    <div class="file-input" id="identityDocInput">
+                        <p>Click to upload or drag and drop your ID/Passport</p>
+                        <input type="file" id="identity_document" name="identity_document" accept=".pdf,.jpg,.jpeg,.png" style="display: none;" required>
+                    </div>
+                    <div id="identityDocList" class="file-list"></div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-primary" id="registerBtn">
+                Submit Application
+            </button>
+        </form>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            Submitting your application...
+        </div>
+        
+        <div class="auth-links">
+            <p>Already have an account? <a href="{% url 'accounts:login_page' %}">Sign In</a></p>
+            <p>Want to shop instead? <a href="{% url 'accounts:register_page' %}">Register as Customer</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('traderRegisterForm');
+    const registerBtn = document.getElementById('registerBtn');
+    const loading = document.getElementById('loading');
+    const alertContainer = document.getElementById('alert-container');
+    
+    // File upload handlers
+    const fileInputs = [
+        { input: 'business_license', container: 'businessLicenseInput', list: 'businessLicenseList' },
+        { input: 'tax_certificate', container: 'taxCertificateInput', list: 'taxCertificateList' },
+        { input: 'identity_document', container: 'identityDocInput', list: 'identityDocList' }
+    ];
+    
+    fileInputs.forEach(({ input, container, list }) => {
+        const fileInput = document.getElementById(input);
+        const containerEl = document.getElementById(container);
+        const listEl = document.getElementById(list);
+        
+        containerEl.addEventListener('click', () => fileInput.click());
+        
+        fileInput.addEventListener('change', function() {
+            displayFile(this.files[0], listEl);
+        });
+        
+        // Drag and drop
+        containerEl.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.classList.add('dragover');
+        });
+        
+        containerEl.addEventListener('dragleave', function() {
+            this.classList.remove('dragover');
+        });
+        
+        containerEl.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                displayFile(files[0], listEl);
+            }
+        });
+    });
+    
+    function displayFile(file, listEl) {
+        if (!file) return;
+        
+        listEl.innerHTML = `
+            <div class="file-item">
+                <span>${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)</span>
+            </div>
+        `;
+    }
+    
+    function showAlert(message, type = 'danger') {
+        alertContainer.innerHTML = `
+            <div class="alert alert-${type}">
+                ${message}
+            </div>
+        `;
+    }
+    
+    function setLoading(isLoading) {
+        if (isLoading) {
+            registerBtn.disabled = true;
+            registerBtn.style.display = 'none';
+            loading.style.display = 'block';
+        } else {
+            registerBtn.disabled = false;
+            registerBtn.style.display = 'block';
+            loading.style.display = 'none';
+        }
+    }
+    
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        setLoading(true);
+        
+        const formData = new FormData(form);
+        
+        try {
+            const response = await fetch('{% url "accounts:frontend_trader_register" %}', {
+                method: 'POST',
+                body: formData
+            });
+            
+            const result = await response.json();
+            
+            if (response.ok) {
+                showAlert('Application submitted successfully! You will receive an email once your account is approved.', 'success');
+                form.reset();
+                // Clear file lists
+                fileInputs.forEach(({ list }) => {
+                    document.getElementById(list).innerHTML = '';
+                });
+            } else {
+                showAlert(result.message || 'An error occurred. Please try again.');
+            }
+        } catch (error) {
+            showAlert('An error occurred. Please try again.');
+            console.error('Registration error:', error);
+        } finally {
+            setLoading(false);
+        }
+    });
+});
+</script>
+{% endblock %}

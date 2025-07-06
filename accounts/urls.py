@@ -24,4 +24,15 @@ urlpatterns = [
     
     # User status
     path('status/', views.user_status, name='user_status'),
+
+    # Frontend views
+    path('login-page/', views.login_page, name='login_page'),
+    path('register-page/', views.register_page, name='register_page'),
+    path('trader-register-page/', views.trader_register_page, name='trader_register_page'),
+
+    # Frontend form handlers
+    path('frontend/login/', views.frontend_login, name='frontend_login'),
+    path('frontend/register/', views.frontend_register, name='frontend_register'),
+    path('frontend/trader-register/', views.frontend_trader_register, name='frontend_trader_register'),
+    path('frontend/logout/', views.frontend_logout, name='frontend_logout'),
 ]

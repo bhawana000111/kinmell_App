@@ -56,6 +56,9 @@ INSTALLED_APPS = [
     'reviews',
     'wishlist',
     'notifications',
+    'payments',
+    'rewards',
+    'violations',
 ]
 
 MIDDLEWARE = [
@@ -217,3 +220,8 @@ CORS_ALLOW_CREDENTIALS = True
 SECURE_BROWSER_XSS_FILTER = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = 'DENY'
+
+# PayPal Configuration
+PAYPAL_CLIENT_ID = 'your-paypal-client-id'
+PAYPAL_CLIENT_SECRET = 'your-paypal-client-secret'
+PAYPAL_MODE = 'sandbox'  # 'sandbox' or 'live'

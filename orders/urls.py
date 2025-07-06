@@ -27,4 +27,8 @@ urlpatterns = [
     
     # Order Tracking (public)
     path('track/<str:order_number>/', views.track_order, name='track-order'),
+
+    # Invoice Download
+    path('<uuid:order_id>/invoice/', views.download_invoice, name='download-invoice'),
+    path('<uuid:order_id>/invoice/api/', views.download_invoice_api, name='download-invoice-api'),
 ]

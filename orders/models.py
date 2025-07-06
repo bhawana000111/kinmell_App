@@ -178,6 +178,21 @@ class Order(models.Model):
     def is_paid(self):
         return self.payment_status == 'paid'
 
+    def generate_invoice_pdf(self):
+        """Generate PDF invoice for this order"""
+        from .utils import generate_invoice_pdf
+        return generate_invoice_pdf(self)
+
+    def get_invoice_response(self):
+        """Get HTTP response with PDF invoice"""
+        from .utils import generate_invoice_response
+        return generate_invoice_response(self)
+
+    def save_invoice_pdf(self, file_path=None):
+        """Save invoice PDF to file system"""
+        from .utils import save_invoice_pdf
+        return save_invoice_pdf(self, file_path)
+
 
 class OrderItem(models.Model):
     """

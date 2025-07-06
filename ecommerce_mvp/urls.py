@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib.auth import views as auth_views
 from . import views
 
 urlpatterns = [
@@ -27,6 +28,27 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('api-status/', views.api_status, name='api-status'),
     path('docs/', views.api_docs, name='api-docs'),
+
+    # Authentication Frontend URLs
+    path('login/', include('accounts.urls')),
+    path('register/', include('accounts.urls')),
+    path('auth/', include('accounts.urls')),
+
+    # Password Reset URLs
+    path('password-reset/', auth_views.PasswordResetView.as_view(
+        template_name='accounts/forgot_password.html',
+        email_template_name='accounts/password_reset_email.html',
+        subject_template_name='accounts/password_reset_subject.txt'
+    ), name='password_reset'),
+    path('password-reset/done/', auth_views.PasswordResetDoneView.as_view(
+        template_name='accounts/password_reset_done.html'
+    ), name='password_reset_done'),
+    path('reset/<uidb64>/<token>/', auth_views.PasswordResetConfirmView.as_view(
+        template_name='accounts/password_reset_confirm.html'
+    ), name='password_reset_confirm'),
+    path('reset/done/', auth_views.PasswordResetCompleteView.as_view(
+        template_name='accounts/password_reset_complete.html'
+    ), name='password_reset_complete'),
 
     # API URLs
     path('api/auth/', include('accounts.urls')),
@@ -38,6 +60,8 @@ urlpatterns = [
     path('api/notifications/', include('notifications.urls')),
     path('api/customers/', include('customers.urls')),
     path('api/admin/', include('admin_dashboard.urls')),
+    path('api/payments/', include('payments.urls')),
+    path('api/rewards/', include('rewards.urls')),
 ]
 
 # Serve media files in development

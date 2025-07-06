@@ -5,11 +5,16 @@ from rest_framework.views import APIView
 from rest_framework_simplejwt.views import TokenObtainPairView
 from rest_framework_simplejwt.tokens import RefreshToken
 from django.contrib.auth.tokens import default_token_generator
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, authenticate, login, logout
 from django.core.mail import send_mail
 from django.conf import settings
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.utils.encoding import force_bytes, force_str
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+import json
 from .models import CustomUser, TraderProfile
 from .serializers import (
     CustomTokenObtainPairSerializer,
@@ -227,3 +232,290 @@ def user_status(request):
         }
 
     return Response(data)
+
+
+# Frontend Views
+def login_page(request):
+    """
+    Display login page
+    """
+    if request.user.is_authenticated:
+        return redirect('/')
+    return render(request, 'accounts/login.html')
+
+
+def register_page(request):
+    """
+    Display registration page
+    """
+    if request.user.is_authenticated:
+        return redirect('/')
+    return render(request, 'accounts/register.html')
+
+
+def trader_register_page(request):
+    """
+    Display trader registration page
+    """
+    if request.user.is_authenticated:
+        return redirect('/')
+    return render(request, 'accounts/trader_register.html')
+
+
+@csrf_exempt
+def frontend_login(request):
+    """
+    Handle frontend login form submission
+    """
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            username = data.get('username')
+            password = data.get('password')
+
+            if not username or not password:
+                return JsonResponse({
+                    'success': False,
+                    'message': 'Username and password are required'
+                }, status=400)
+
+            user = authenticate(request, username=username, password=password)
+
+            if user is not None:
+                if user.is_active:
+                    login(request, user)
+
+                    # Generate JWT tokens
+                    refresh = RefreshToken.for_user(user)
+
+                    return JsonResponse({
+                        'success': True,
+                        'message': 'Login successful',
+                        'user': {
+                            'id': user.id,
+                            'username': user.username,
+                            'email': user.email,
+                            'role': user.role,
+                            'is_verified': user.is_verified
+                        },
+                        'tokens': {
+                            'refresh': str(refresh),
+                            'access': str(refresh.access_token),
+                        }
+                    })
+                else:
+                    return JsonResponse({
+                        'success': False,
+                        'message': 'Account is deactivated'
+                    }, status=400)
+            else:
+                return JsonResponse({
+                    'success': False,
+                    'message': 'Invalid username or password'
+                }, status=400)
+
+        except json.JSONDecodeError:
+            return JsonResponse({
+                'success': False,
+                'message': 'Invalid JSON data'
+            }, status=400)
+        except Exception as e:
+            return JsonResponse({
+                'success': False,
+                'message': 'An error occurred during login'
+            }, status=500)
+
+    return JsonResponse({
+        'success': False,
+        'message': 'Method not allowed'
+    }, status=405)
+
+
+@csrf_exempt
+def frontend_register(request):
+    """
+    Handle frontend customer registration form submission
+    """
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+
+            # Validate required fields
+            required_fields = ['username', 'email', 'password', 'first_name', 'last_name']
+            for field in required_fields:
+                if not data.get(field):
+                    return JsonResponse({
+                        'success': False,
+                        'message': f'{field.replace("_", " ").title()} is required'
+                    }, status=400)
+
+            # Check if username already exists
+            if User.objects.filter(username=data['username']).exists():
+                return JsonResponse({
+                    'success': False,
+                    'message': 'Username already exists'
+                }, status=400)
+
+            # Check if email already exists
+            if User.objects.filter(email=data['email']).exists():
+                return JsonResponse({
+                    'success': False,
+                    'message': 'Email already exists'
+                }, status=400)
+
+            # Create user
+            user = User.objects.create_user(
+                username=data['username'],
+                email=data['email'],
+                password=data['password'],
+                first_name=data['first_name'],
+                last_name=data['last_name'],
+                role='customer'
+            )
+
+            # Auto-login after registration
+            login(request, user)
+
+            # Generate JWT tokens
+            refresh = RefreshToken.for_user(user)
+
+            return JsonResponse({
+                'success': True,
+                'message': 'Registration successful',
+                'user': {
+                    'id': user.id,
+                    'username': user.username,
+                    'email': user.email,
+                    'role': user.role,
+                    'first_name': user.first_name,
+                    'last_name': user.last_name
+                },
+                'tokens': {
+                    'refresh': str(refresh),
+                    'access': str(refresh.access_token),
+                }
+            })
+
+        except json.JSONDecodeError:
+            return JsonResponse({
+                'success': False,
+                'message': 'Invalid JSON data'
+            }, status=400)
+        except Exception as e:
+            return JsonResponse({
+                'success': False,
+                'message': f'Registration failed: {str(e)}'
+            }, status=500)
+
+    return JsonResponse({
+        'success': False,
+        'message': 'Method not allowed'
+    }, status=405)
+
+
+@csrf_exempt
+def frontend_trader_register(request):
+    """
+    Handle frontend trader registration form submission
+    """
+    if request.method == 'POST':
+        try:
+            # Handle multipart form data
+            data = {
+                'username': request.POST.get('username'),
+                'email': request.POST.get('email'),
+                'first_name': request.POST.get('first_name'),
+                'last_name': request.POST.get('last_name'),
+                'phone': request.POST.get('phone'),
+                'company_name': request.POST.get('company_name'),
+                'business_type': request.POST.get('business_type'),
+                'business_address': request.POST.get('business_address'),
+                'tax_id': request.POST.get('tax_id'),
+            }
+
+            # Validate required fields
+            required_fields = ['username', 'email', 'first_name', 'last_name', 'phone',
+                             'company_name', 'business_type', 'business_address', 'tax_id']
+            for field in required_fields:
+                if not data.get(field):
+                    return JsonResponse({
+                        'success': False,
+                        'message': f'{field.replace("_", " ").title()} is required'
+                    }, status=400)
+
+            # Check if username already exists
+            if User.objects.filter(username=data['username']).exists():
+                return JsonResponse({
+                    'success': False,
+                    'message': 'Username already exists'
+                }, status=400)
+
+            # Check if email already exists
+            if User.objects.filter(email=data['email']).exists():
+                return JsonResponse({
+                    'success': False,
+                    'message': 'Email already exists'
+                }, status=400)
+
+            # Generate random password for trader
+            import secrets
+            import string
+            password = ''.join(secrets.choice(string.ascii_letters + string.digits) for _ in range(12))
+
+            # Create user (inactive until approved)
+            user = User.objects.create_user(
+                username=data['username'],
+                email=data['email'],
+                password=password,
+                first_name=data['first_name'],
+                last_name=data['last_name'],
+                role='trader',
+                is_active=False  # Inactive until admin approval
+            )
+
+            # Create trader profile
+            from .models import TraderProfile
+            trader_profile = TraderProfile.objects.create(
+                user=user,
+                phone=data['phone'],
+                company_name=data['company_name'],
+                business_type=data['business_type'],
+                business_address=data['business_address'],
+                tax_id=data['tax_id'],
+                verification_status='pending'
+            )
+
+            # Handle file uploads
+            files = ['business_license', 'tax_certificate', 'identity_document']
+            for file_field in files:
+                if file_field in request.FILES:
+                    setattr(trader_profile, file_field, request.FILES[file_field])
+
+            trader_profile.save()
+
+            # TODO: Send email notification to admin and trader
+            # For now, just return success
+
+            return JsonResponse({
+                'success': True,
+                'message': 'Trader application submitted successfully! You will receive login credentials via email once approved.'
+            })
+
+        except Exception as e:
+            return JsonResponse({
+                'success': False,
+                'message': f'Registration failed: {str(e)}'
+            }, status=500)
+
+    return JsonResponse({
+        'success': False,
+        'message': 'Method not allowed'
+    }, status=405)
+
+
+def frontend_logout(request):
+    """
+    Handle frontend logout
+    """
+    logout(request)
+    return redirect('/')

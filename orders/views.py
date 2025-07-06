@@ -2,9 +2,12 @@ from rest_framework import generics, status
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, render
 from django.db import transaction
 from django.utils import timezone
+from django.http import HttpResponse, Http404
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_http_methods
 from decimal import Decimal
 from .models import (
     ShippingAddress, Cart, CartItem, Order, OrderItem, 
@@ -342,5 +345,44 @@ def track_order(request, order_number):
         order = Order.objects.get(order_number=order_number)
         serializer = OrderTrackingSerializer(order)
         return Response(serializer.data)
+    except Order.DoesNotExist:
+        return Response({'error': 'Order not found'}, status=404)
+
+
+@login_required
+@require_http_methods(["GET"])
+def download_invoice(request, order_id):
+    """
+    Download PDF invoice for an order
+    Only the order owner can download their invoice
+    """
+    try:
+        order = Order.objects.get(id=order_id, user=request.user)
+
+        # Only allow invoice download for paid orders
+        if not order.is_paid:
+            raise Http404("Invoice not available for unpaid orders")
+
+        return order.get_invoice_response()
+
+    except Order.DoesNotExist:
+        raise Http404("Order not found")
+
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def download_invoice_api(request, order_id):
+    """
+    API endpoint to download PDF invoice for an order
+    """
+    try:
+        order = Order.objects.get(id=order_id, user=request.user)
+
+        # Only allow invoice download for paid orders
+        if not order.is_paid:
+            return Response({'error': 'Invoice not available for unpaid orders'}, status=400)
+
+        return order.get_invoice_response()
+
     except Order.DoesNotExist:
         return Response({'error': 'Order not found'}, status=404)
