@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Welcome to Kinmel Ecommerce</h1>
+                <p class="lead mb-4">Your Advanced Amazon-like Shopping Experience</p>
+                <p class="mb-4">Discover millions of products, enjoy fast delivery, and experience world-class customer service. From electronics to fashion, home essentials to sports gear - we have everything you need.</p>
+                <div class="d-flex gap-3">
+                    <button class="btn btn-amazon btn-lg">Start Shopping</button>
+                    <button class="btn btn-outline-light btn-lg">Learn More</button>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i class="fas fa-shopping-bag" style="font-size: 200px; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col">
+                <h2 class="display-5 fw-bold mb-3">Why Choose Kinmel?</h2>
+                <p class="lead text-muted">Advanced features that make shopping effortless</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-shipping-fast text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Fast Delivery</h5>
+                        <p class="card-text">Get your orders delivered quickly with our advanced logistics network. Same-day delivery available in select areas.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-shield-alt text-success" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">Secure Shopping</h5>
+                        <p class="card-text">Shop with confidence using our secure payment system and buyer protection guarantee.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-headset text-info" style="font-size: 3rem;"></i>
+                        </div>
+                        <h5 class="card-title">24/7 Support</h5>
+                        <p class="card-text">Our customer service team is available round the clock to help you with any questions or concerns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col">
+                <h2 class="display-6 fw-bold">Shop by Category</h2>
+                <p class="lead text-muted">Explore our wide range of product categories</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6">
+                <div class="card product-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-laptop text-primary mb-3" style="font-size: 3rem;"></i>
+                        <h5 class="card-title">Electronics</h5>
+                        <p class="card-text">Latest gadgets, computers, and tech accessories</p>
+                        <a href="#" class="btn btn-outline-primary">Browse Electronics</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card product-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-tshirt text-danger mb-3" style="font-size: 3rem;"></i>
+                        <h5 class="card-title">Fashion</h5>
+                        <p class="card-text">Trendy clothing, shoes, and accessories</p>
+                        <a href="#" class="btn btn-outline-danger">Browse Fashion</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card product-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-home text-success mb-3" style="font-size: 3rem;"></i>
+                        <h5 class="card-title">Home & Garden</h5>
+                        <p class="card-text">Furniture, decor, and garden essentials</p>
+                        <a href="#" class="btn btn-outline-success">Browse Home</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+                <div class="card product-card h-100">
+                    <div class="card-body text-center p-4">
+                        <i class="fas fa-dumbbell text-warning mb-3" style="font-size: 3rem;"></i>
+                        <h5 class="card-title">Sports & Fitness</h5>
+                        <p class="card-text">Exercise equipment and sporting goods</p>
+                        <a href="#" class="btn btn-outline-warning">Browse Sports</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- API Demo Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col">
+                <h2 class="display-6 fw-bold">Advanced E-commerce Features</h2>
+                <p class="lead text-muted">Powered by our comprehensive REST API</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="card border-primary">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-cogs me-2"></i>Product Management</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Advanced product catalog with variants</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Category hierarchy and brand management</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Inventory tracking and stock alerts</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Product attributes and filtering</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0"><i class="fas fa-shopping-cart me-2"></i>Order Management</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Advanced shopping cart system</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Order tracking and status updates</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Coupon and discount system</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Multiple shipping addresses</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card border-info">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0"><i class="fas fa-star me-2"></i>Reviews & Q&A</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Product reviews with images</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Q&A system for products</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Helpfulness voting system</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Verified purchase reviews</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="card border-warning">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0"><i class="fas fa-bell me-2"></i>Smart Notifications</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success me-2"></i>Price drop alerts</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Stock availability notifications</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Order status updates</li>
+                            <li><i class="fas fa-check text-success me-2"></i>Wishlist and comparison tools</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- API Endpoints Demo -->
+<section class="py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col">
+                <h2 class="display-6 fw-bold">API Endpoints</h2>
+                <p class="lead">Comprehensive REST API for all e-commerce operations</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h5><i class="fas fa-code text-warning me-2"></i>Product APIs</h5>
+                <div class="bg-secondary p-3 rounded mb-3">
+                    <code>GET /api/products/categories/</code><br>
+                    <code>GET /api/products/</code><br>
+                    <code>GET /api/products/{id}/</code><br>
+                    <code>POST /api/products/create/</code>
+                </div>
+                
+                <h5><i class="fas fa-code text-warning me-2"></i>Order APIs</h5>
+                <div class="bg-secondary p-3 rounded mb-3">
+                    <code>GET /api/orders/cart/</code><br>
+                    <code>POST /api/orders/cart/add/</code><br>
+                    <code>POST /api/orders/create/</code><br>
+                    <code>GET /api/orders/my-orders/</code>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <h5><i class="fas fa-code text-warning me-2"></i>Review APIs</h5>
+                <div class="bg-secondary p-3 rounded mb-3">
+                    <code>GET /api/reviews/products/{id}/reviews/</code><br>
+                    <code>POST /api/reviews/create/</code><br>
+                    <code>GET /api/reviews/products/{id}/questions/</code><br>
+                    <code>POST /api/reviews/questions/create/</code>
+                </div>
+                
+                <h5><i class="fas fa-code text-warning me-2"></i>Notification APIs</h5>
+                <div class="bg-secondary p-3 rounded mb-3">
+                    <code>GET /api/notifications/</code><br>
+                    <code>POST /api/notifications/price-alerts/create/</code><br>
+                    <code>GET /api/wishlist/</code><br>
+                    <code>POST /api/wishlist/add/</code>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

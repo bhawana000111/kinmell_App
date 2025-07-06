@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kinmel Ecommerce - Advanced Amazon-like Shopping{% endblock %}</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --amazon-orange: #ff9900;
+            --amazon-blue: #232f3e;
+            --amazon-light-blue: #37475a;
+        }
+        
+        .navbar-amazon {
+            background-color: var(--amazon-blue);
+        }
+        
+        .navbar-amazon .navbar-brand,
+        .navbar-amazon .nav-link {
+            color: white !important;
+        }
+        
+        .navbar-amazon .nav-link:hover {
+            color: var(--amazon-orange) !important;
+        }
+        
+        .search-bar {
+            border-radius: 4px;
+        }
+        
+        .btn-amazon {
+            background-color: var(--amazon-orange);
+            border-color: var(--amazon-orange);
+            color: white;
+        }
+        
+        .btn-amazon:hover {
+            background-color: #e68900;
+            border-color: #e68900;
+            color: white;
+        }
+        
+        .product-card {
+            transition: transform 0.2s;
+            border: 1px solid #ddd;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .category-nav {
+            background-color: var(--amazon-light-blue);
+        }
+        
+        .footer-amazon {
+            background-color: var(--amazon-blue);
+            color: white;
+        }
+        
+        .rating-stars {
+            color: var(--amazon-orange);
+        }
+        
+        .price-main {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #B12704;
+        }
+        
+        .price-original {
+            text-decoration: line-through;
+            color: #666;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--amazon-blue) 0%, var(--amazon-light-blue) 100%);
+            color: white;
+            padding: 60px 0;
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-amazon">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="/">
+                <i class="fas fa-shopping-cart me-2"></i>Kinmel Ecommerce
+            </a>
+            
+            <!-- Search Bar -->
+            <div class="d-flex flex-grow-1 mx-4">
+                <div class="input-group">
+                    <select class="form-select" style="max-width: 120px;">
+                        <option>All</option>
+                        <option>Electronics</option>
+                        <option>Fashion</option>
+                        <option>Home</option>
+                    </select>
+                    <input type="text" class="form-control search-bar" placeholder="Search products...">
+                    <button class="btn btn-amazon" type="button">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="navbar-nav d-flex flex-row">
+                <a class="nav-link me-3" href="#"><i class="fas fa-user me-1"></i>Account</a>
+                <a class="nav-link me-3" href="#"><i class="fas fa-heart me-1"></i>Wishlist</a>
+                <a class="nav-link" href="#"><i class="fas fa-shopping-cart me-1"></i>Cart (0)</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Category Navigation -->
+    <nav class="category-nav py-2">
+        <div class="container">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-sm btn-outline-light me-3">
+                    <i class="fas fa-bars me-1"></i>All Categories
+                </button>
+                <div class="d-flex">
+                    <a href="#" class="text-white text-decoration-none me-4">Today's Deals</a>
+                    <a href="#" class="text-white text-decoration-none me-4">Electronics</a>
+                    <a href="#" class="text-white text-decoration-none me-4">Fashion</a>
+                    <a href="#" class="text-white text-decoration-none me-4">Home & Garden</a>
+                    <a href="#" class="text-white text-decoration-none me-4">Sports</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="footer-amazon mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h5>Get to Know Us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">About Us</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Careers</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Press Releases</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Make Money with Us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Sell on Kinmel</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Become an Affiliate</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Advertise Your Products</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Payment Products</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Kinmel Business Card</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Shop with Points</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Reload Your Balance</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5>Let Us Help You</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none">Your Account</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Your Orders</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none">Help</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2024 Kinmel Ecommerce. All rights reserved. | Advanced Amazon-like E-commerce Platform</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

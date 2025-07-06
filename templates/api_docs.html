@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}API Documentation - Kinmel Ecommerce{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-12">
+            <h1 class="display-4 fw-bold mb-4">API Documentation</h1>
+            <p class="lead mb-5">Complete REST API reference for Kinmel Ecommerce Platform</p>
+            
+            <div class="alert alert-info">
+                <h5><i class="fas fa-info-circle me-2"></i>Base URL</h5>
+                <code>http://127.0.0.1:8000/api/</code>
+            </div>
+            
+            <div class="alert alert-warning">
+                <h5><i class="fas fa-key me-2"></i>Authentication</h5>
+                <p class="mb-0">Most endpoints require JWT authentication. Include the token in the Authorization header:</p>
+                <code>Authorization: Bearer &lt;your-jwt-token&gt;</code>
+            </div>
+        </div>
+    </div>
+    
+    {% for category, endpoint_list in endpoints.items %}
+    <div class="row mb-5">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">{{ category }} API</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Endpoint</th>
+                                    <th>Description</th>
+                                    <th>Auth Required</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for endpoint in endpoint_list %}
+                                <tr>
+                                    <td>
+                                        {% if 'GET' in endpoint %}
+                                            <span class="badge bg-success">GET</span>
+                                        {% elif 'POST' in endpoint %}
+                                            <span class="badge bg-primary">POST</span>
+                                        {% elif 'PUT' in endpoint %}
+                                            <span class="badge bg-warning">PUT</span>
+                                        {% elif 'DELETE' in endpoint %}
+                                            <span class="badge bg-danger">DELETE</span>
+                                        {% endif %}
+                                    </td>
+                                    <td><code>{{ endpoint|slice:"4:" }}</code></td>
+                                    <td>
+                                        {% if 'login' in endpoint %}
+                                            User login with email/password
+                                        {% elif 'register' in endpoint %}
+                                            User registration
+                                        {% elif 'categories' in endpoint %}
+                                            List product categories
+                                        {% elif 'products' in endpoint and 'create' in endpoint %}
+                                            Create new product (traders only)
+                                        {% elif 'products' in endpoint and '{id}' in endpoint %}
+                                            Get product details
+                                        {% elif 'products' in endpoint %}
+                                            List products with filtering
+                                        {% elif 'cart' in endpoint and 'add' in endpoint %}
+                                            Add item to cart
+                                        {% elif 'cart' in endpoint %}
+                                            Manage shopping cart
+                                        {% elif 'orders' in endpoint and 'create' in endpoint %}
+                                            Create new order
+                                        {% elif 'my-orders' in endpoint %}
+                                            Get user's order history
+                                        {% elif 'reviews' in endpoint and 'create' in endpoint %}
+                                            Create product review
+                                        {% elif 'reviews' in endpoint %}
+                                            Get product reviews
+                                        {% elif 'questions' in endpoint %}
+                                            Product Q&A system
+                                        {% elif 'wishlist' in endpoint and 'add' in endpoint %}
+                                            Add item to wishlist
+                                        {% elif 'wishlist' in endpoint %}
+                                            Manage wishlist
+                                        {% elif 'notifications' in endpoint %}
+                                            Notification management
+                                        {% elif 'price-alerts' in endpoint %}
+                                            Price drop alerts
+                                        {% elif 'stock-alerts' in endpoint %}
+                                            Stock availability alerts
+                                        {% else %}
+                                            API endpoint
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if 'login' in endpoint or 'register' in endpoint or 'categories' in endpoint %}
+                                            <span class="badge bg-secondary">No</span>
+                                        {% else %}
+                                            <span class="badge bg-warning">Yes</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card bg-dark text-white">
+                <div class="card-header">
+                    <h3 class="mb-0">Example Usage</h3>
+                </div>
+                <div class="card-body">
+                    <h5>1. User Registration</h5>
+                    <pre><code>curl -X POST http://127.0.0.1:8000/api/auth/register/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "password": "securepassword123",
+    "first_name": "John",
+    "last_name": "Doe"
+  }'</code></pre>
+                    
+                    <h5 class="mt-4">2. User Login</h5>
+                    <pre><code>curl -X POST http://127.0.0.1:8000/api/auth/login/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "user@example.com",
+    "password": "securepassword123"
+  }'</code></pre>
+                    
+                    <h5 class="mt-4">3. Get Products (with authentication)</h5>
+                    <pre><code>curl -X GET http://127.0.0.1:8000/api/products/ \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"</code></pre>
+                    
+                    <h5 class="mt-4">4. Add to Cart</h5>
+                    <pre><code>curl -X POST http://127.0.0.1:8000/api/orders/cart/add/ \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "product": "product-uuid",
+    "quantity": 2
+  }'</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-lg-12 text-center">
+            <a href="/" class="btn btn-amazon btn-lg">Back to Homepage</a>
+            <a href="/api-status/" class="btn btn-outline-primary btn-lg ms-3">Check API Status</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
