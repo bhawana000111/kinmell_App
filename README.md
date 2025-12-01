@@ -254,3 +254,4 @@ For support and questions:
 ---
 
 **Kinmel Ecommerce App** - Built with ❤️ using Django & DRF
+"# kinmell_App" 
